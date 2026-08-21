@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پوستر ورق‌زدنی روش علمی - علوم چهارم</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<style>
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Black.woff2') format('woff2');
+  font-weight: 900;
+}
+
+:root{
+  --cream:#fbf6ee;
+  --pink:#f7c6d9;
+  --pink-deep:#e88fb0;
+  --yellow:#fbe7a1;
+  --yellow-deep:#f0c14b;
+  --green:#c3e8cf;
+  --green-deep:#7fbf95;
+  --blue:#c6e2f0;
+  --blue-deep:#7fb3d1;
+  --orange:#f6c9a0;
+  --orange-deep:#e8944e;
+  --ink:#4a4038;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  font-family:'Vazirmatn', Tahoma, sans-serif;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(255,255,255,0.6), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(255,255,255,0.5), transparent 40%),
+    var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 28px 18px 60px;
+  display:flex;
+  justify-content:center;
+}
+
+.poster{
+  width: 100%;
+  max-width: 980px;
+  position: relative;
+}
+
+.bg-bubble{
+  position:absolute;
+  border-radius:50%;
+  opacity:0.55;
+  pointer-events:none;
+}
+
+header{
+  text-align:center;
+  position:relative;
+  padding: 10px 0 6px;
+}
+.eyebrow{
+  display:inline-block;
+  font-size:14px;
+  font-weight:700;
+  color: var(--orange-deep);
+  background: #fff;
+  border: 2px dashed var(--orange-deep);
+  border-radius: 999px;
+  padding: 5px 20px;
+  margin-bottom: 14px;
+}
+h1{
+  font-size: 44px;
+  font-weight:900;
+  color:#c9628a;
+  text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(200,120,150,0.15);
+  line-height:1.25;
+  margin-bottom:6px;
+}
+.subtitle{
+  font-size:17px;
+  font-weight:400;
+  color: var(--ink);
+  opacity:0.8;
+}
+.hint{
+  margin-top:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:14px;
+  font-weight:700;
+  color:#fff;
+  background: linear-gradient(120deg, var(--pink-deep), var(--orange-deep));
+  padding:7px 20px;
+  border-radius:999px;
+  box-shadow: 0 4px 10px rgba(200,120,90,0.25);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{ transform: scale(1); }
+  50%{ transform: scale(1.04); }
+}
+
+.steps-title{
+  text-align:center;
+  font-size:24px;
+  font-weight:900;
+  color: var(--ink);
+  margin: 34px 0 24px;
+  position:relative;
+}
+.steps-title span{
+  background: var(--cream);
+  padding: 0 16px;
+  position:relative;
+  z-index:2;
+}
+.steps-title::before{
+  content:"";
+  position:absolute;
+  right:0; left:0; top:50%;
+  height:3px;
+  background: repeating-linear-gradient(90deg, var(--orange-deep) 0 10px, transparent 10px 18px);
+  z-index:1;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* FLIP CARD */
+.card{
+  perspective: 1400px;
+  height: 260px;
+}
+.card-inner{
+  position:relative;
+  width:100%; height:100%;
+  transition: transform 0.7s cubic-bezier(.4,.2,.2,1);
+  transform-style: preserve-3d;
+  cursor:pointer;
+}
+.card.flipped .card-inner{
+  transform: rotateY(180deg);
+}
+.card-face{
+  position:absolute;
+  inset:0;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+  border-radius: 26px;
+  padding: 20px 22px;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.04), 0 10px 24px rgba(150,140,120,0.14);
+  display:flex;
+  flex-direction:column;
+}
+.card-front{
+  background:#fff;
+  align-items:center;
+  text-align:center;
+  justify-content:center;
+  gap:10px;
+}
+.card-back{
+  transform: rotateY(180deg);
+  color:#fff;
+  justify-content:flex-start;
+  overflow:auto;
+}
+
+.step-bubble{
+  flex-shrink:0;
+  width:74px;height:74px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  font-weight:900;
+  color:#fff;
+  box-shadow: inset 0 -6px 10px rgba(0,0,0,0.08), 0 6px 14px rgba(0,0,0,0.1);
+  position:relative;
+}
+.step-bubble::after{
+  content:"";
+  position:absolute;
+  top:11px; left:15px;
+  width:15px; height:9px;
+  background: rgba(255,255,255,0.55);
+  border-radius:50%;
+  transform: rotate(-30deg);
+}
+.s1 .step-bubble, .s1 .card-back{ background: linear-gradient(160deg, var(--pink), var(--pink-deep)); }
+.s2 .step-bubble, .s2 .card-back{ background: linear-gradient(160deg, var(--yellow), var(--yellow-deep)); }
+.s3 .step-bubble, .s3 .card-back{ background: linear-gradient(160deg, var(--green), var(--green-deep)); }
+.s4 .step-bubble, .s4 .card-back{ background: linear-gradient(160deg, var(--blue), var(--blue-deep)); }
+.s5 .step-bubble, .s5 .card-back{ background: linear-gradient(160deg, var(--orange), var(--orange-deep)); }
+.s2 .card-back, .s3 .card-back{ color: var(--ink); }
+
+.card-front h3{
+  font-size:20px;
+  font-weight:700;
+  color: var(--ink);
+}
+.card-front p{
+  font-size:14.5px;
+  line-height:1.8;
+  opacity:0.8;
+  padding: 0 4px;
+}
+.flip-tag{
+  margin-top:4px;
+  font-size:12px;
+  font-weight:700;
+  color: var(--orange-deep);
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.flip-tag svg{width:14px;height:14px;}
+
+.card-back .tiny-title{
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  opacity:0.85;
+  margin-bottom:8px;
+}
+.card-back .example-text{
+  font-size:14.5px;
+  line-height:1.85;
+  font-weight:400;
+}
+.card-back .back-btn{
+  margin-top:auto;
+  align-self:flex-start;
+  font-size:12px;
+  font-weight:700;
+  background: rgba(255,255,255,0.3);
+  border-radius:999px;
+  padding:5px 14px;
+}
+
+/* EXAMPLE SECTION - accordion style */
+.examples{
+  margin-top: 40px;
+}
+.example{
+  background: linear-gradient(180deg, #fff, #fbf3e6);
+  border: 3px dashed var(--yellow-deep);
+  border-radius: 26px;
+  padding: 20px 24px;
+  position:relative;
+  margin-bottom: 22px;
+}
+.example-title{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:17px;
+  font-weight:900;
+  color: var(--orange-deep);
+  background:#fff;
+  padding: 6px 18px;
+  border-radius:999px;
+  border: 2px solid var(--orange-deep);
+  position:absolute;
+  top:-18px;
+  right:22px;
+  cursor:pointer;
+  user-select:none;
+}
+.example-title .arrow{
+  transition: transform 0.35s ease;
+  display:inline-block;
+}
+.example.open .example-title .arrow{ transform: rotate(180deg); }
+
+.example-body{
+  margin-top: 14px;
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 26px;
+  overflow:hidden;
+  max-height:0;
+  transition: max-height 0.5s ease, opacity 0.4s ease, margin-top 0.4s ease;
+  opacity:0;
+}
+.example.open .example-body{
+  max-height:600px;
+  opacity:1;
+}
+.example-body .item{
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  font-size:15px;
+  line-height:1.95;
+}
+.example-body .tag{
+  flex-shrink:0;
+  font-weight:700;
+  color:#fff;
+  background: var(--green-deep);
+  border-radius:8px;
+  padding: 2px 10px;
+  font-size:13px;
+  white-space:nowrap;
+}
+.example.ex2 .tag{ background: var(--blue-deep); }
+.example.ex2{ border-color: var(--blue-deep); }
+.example.ex2 .example-title{ color: var(--blue-deep); border-color: var(--blue-deep); }
+
+.data-mini{
+  margin-top:12px;
+  font-size:14px;
+  background: #fff;
+  border-radius:14px;
+  padding:10px 14px;
+  line-height:1.9;
+}
+
+footer{
+  margin-top: 30px;
+  text-align:center;
+  font-size:13px;
+  color: var(--ink);
+  opacity:0.5;
+}
+
+@media (max-width: 640px){
+  h1{font-size:32px;}
+  .example-body{grid-template-columns: 1fr;}
+  .card{height:280px;}
+}
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <div class="bg-bubble" style="width:36px;height:36px; top:20px; right:6%; background:var(--blue);"></div>
+  <div class="bg-bubble" style="width:22px;height:22px; top:120px; left:4%; background:var(--pink);"></div>
+  <div class="bg-bubble" style="width:50px;height:50px; top:520px; right:2%; background:var(--yellow);"></div>
+  <div class="bg-bubble" style="width:28px;height:28px; top:900px; left:3%; background:var(--green);"></div>
+  <div class="bg-bubble" style="width:18px;height:18px; top:1200px; right:8%; background:var(--orange);"></div>
+
+  <header>
+    <div class="eyebrow">علوم چهارم دبستان • درس اول</div>
+    <h1>زنگ علوم: با روش علمی کاوش می‌کنیم!</h1>
+    <p class="subtitle">مشاهده می‌کنیم، می‌پرسیم، حدس می‌زنیم، آزمایش می‌کنیم و نتیجه می‌گیریم 🫧</p>
+    <div class="hint">👆 روی هر حباب بزنید تا ورق بخورد و مثالش را ببینید</div>
+  </header>
+
+  <div class="steps-title"><span>۵ مرحله‌ی روش علمی</span></div>
+
+  <div class="steps">
+
+    <div class="card s1" onclick="this.classList.toggle('flipped')">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="step-bubble">۱</div>
+          <h3>مشاهده 👀</h3>
+          <p>با همه‌ی حواس پنج‌گانه دور و برمان را نگاه می‌کنیم و یادداشت برمی‌داریم.</p>
+          <div class="flip-tag">برای مثال بزنید ↻</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tiny-title">مثال از آزمایش فرفره</div>
+          <div class="example-text">بعضی فرفره‌های کاغذی زودتر و بعضی دیرتر به زمین می‌رسند؛ یعنی همه‌ی فرفره‌ها با هم به زمین نمی‌رسند.</div>
+          <div class="back-btn">برگردید ↺</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card s2" onclick="this.classList.toggle('flipped')">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="step-bubble">۲</div>
+          <h3>طرح پرسش ❓</h3>
+          <p>درباره‌ی چیزی که دیده‌ایم، یک سؤال جالب می‌سازیم.</p>
+          <div class="flip-tag">برای مثال بزنید ↻</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tiny-title">مثال از آزمایش فرفره</div>
+          <div class="example-text">آیا مدت زمان رسیدن فرفره به زمین، به اندازه‌ی پهنای بال فرفره ربط دارد؟</div>
+          <div class="back-btn">برگردید ↺</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card s3" onclick="this.classList.toggle('flipped')">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="step-bubble">۳</div>
+          <h3>فرضیه‌سازی 💡</h3>
+          <p>یک حدسِ قابل آزمایش برای پاسخ پرسش‌مان پیشنهاد می‌دهیم.</p>
+          <div class="flip-tag">برای مثال بزنید ↻</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tiny-title">مثال از آزمایش فرفره</div>
+          <div class="example-text">هرچه بال فرفره پهن‌تر باشد، دیرتر به زمین می‌رسد.<br><br>اگر با آزمایش درست از آب دربیاید، به فرضیه «نظریه» می‌گوییم.</div>
+          <div class="back-btn">برگردید ↺</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card s4" onclick="this.classList.toggle('flipped')">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="step-bubble">۴</div>
+          <h3>آزمایش 🧪</h3>
+          <p>آزمایشی طراحی می‌کنیم که بشود آن را چند بار تکرار کرد.</p>
+          <div class="flip-tag">برای مثال بزنید ↻</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tiny-title">مثال از آزمایش فرفره</div>
+          <div class="example-text">فرفره‌هایی با پهنای بال متفاوت می‌سازیم و زمان رسیدن هرکدام به زمین را اندازه می‌گیریم.</div>
+          <div class="back-btn">برگردید ↺</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card s5" onclick="this.classList.toggle('flipped')">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="step-bubble">۵</div>
+          <h3>نتیجه‌گیری ✅</h3>
+          <p>نتیجه‌ی آزمایش را تفسیر می‌کنیم و می‌گوییم چه چیزی فهمیدیم.</p>
+          <div class="flip-tag">برای مثال بزنید ↻</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="tiny-title">مثال از آزمایش لیوان‌ها</div>
+          <div class="example-text">پارچه‌ی سیاه گرمای بیشتری از خورشید جذب کرد و آب زیر آن داغ‌تر شد؛ پس لباس سیاه در تابستان مناسب نیست.</div>
+          <div class="back-btn">برگردید ↺</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="examples">
+
+    <div class="example open" id="ex1">
+      <div class="example-title" onclick="document.getElementById('ex1').classList.toggle('open')">
+        🎈 مثال ۱: آزمایش فرفره‌ی کاغذی <span class="arrow">▾</span>
+      </div>
+      <div class="example-body">
+        <div class="item"><span class="tag">مشاهده</span><span>بعضی فرفره‌ها زودتر و بعضی دیرتر به زمین می‌رسند.</span></div>
+        <div class="item"><span class="tag">پرسش</span><span>آیا زمان رسیدن به زمین به پهنای بال فرفره ربط دارد؟</span></div>
+        <div class="item"><span class="tag">فرضیه</span><span>هرچه بال فرفره پهن‌تر باشد، دیرتر به زمین می‌رسد.</span></div>
+        <div class="item"><span class="tag">آزمایش</span><span>فرفره‌هایی با پهنای بال متفاوت می‌سازیم و زمان رسیدن‌شان را اندازه می‌گیریم.</span></div>
+      </div>
+    </div>
+
+    <div class="example ex2" id="ex2">
+      <div class="example-title" onclick="document.getElementById('ex2').classList.toggle('open')">
+        ☀️ مثال ۲: آزمایش رنگ لباس و گرما <span class="arrow">▾</span>
+      </div>
+      <div class="example-body">
+        <div class="item"><span class="tag">مشاهده</span><span>دو لیوان را با پارچه‌ی سیاه و سفید پیچیدند و آب هم‌دما در آن‌ها ریختند.</span></div>
+        <div class="item"><span class="tag">پرسش</span><span>آیا رنگ پارچه روی دمای آب زیرِ نور خورشید اثر دارد؟</span></div>
+        <div class="item"><span class="tag">فرضیه</span><span>پارچه‌ی سیاه گرمای بیشتری جذب می‌کند و آب زیر آن داغ‌تر می‌شود.</span></div>
+        <div class="item"><span class="tag">آزمایش</span><span>لیوان‌ها را یک ساعت زیر آفتاب گذاشتند و دوباره دمای آب را اندازه گرفتند.</span></div>
+      </div>
+      <div class="data-mini">
+        📊 نتیجه: دمای آغازین هر دو لیوان ۲۵ درجه بود. پس از یک ساعت، لیوان سیاه به ۳۶ درجه و لیوان سفید به ۳۱ درجه رسید — پس لباس سیاه در تابستان گرمای بیشتری جذب می‌کند.
+      </div>
+    </div>
+
+  </div>
+
+  <footer>پوستر آموزشی ورق‌زدنی • علوم چهارم دبستان</footer>
+
+</div>
+
+</body>
+</html>
